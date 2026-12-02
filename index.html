@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Les Jardins de Casa — salle de fête à Casablanca pour mariages, fiançailles, baptêmes et soirées d'entreprise. Site de démonstration Eaglo Studio (nom fictif)." />
+<link rel="icon" href="data:," />
+<title>Les Jardins de Casa — Salle de fête à Casablanca | DÉMO</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --ink:#292019;
+  --terra:#b0512a;
+  --terra-dark:#8f3f1f;
+  --terra-soft:#f7e9df;
+  --bg:#faf6ef;
+  --card:#ffffff;
+  --mut:#6f6152;
+  --line:#e6dac6;
+  --olive:#46543c;
+  --olive-dark:#333f2c;
+  --dark:#241b12;
+  --dark-2:#382b1d;
+  --gold:#c9a24b;
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-out-back:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",Calibri,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.logo{font-family:"Fraunces",Georgia,"Times New Roman",serif}
+.demo{background:#b91c1c;color:#fff;text-align:center;padding:10px 14px;font-weight:700;letter-spacing:.4px;font-size:14px;line-height:1.4}
+
+/* ---------- Barre de progression de lecture ---------- */
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));z-index:60;pointer-events:none}
+
+/* ---------- Reveal au scroll (aucun état masqué par défaut) ----------
+   Le contenu est TOUJOURS visible. Quand un élément entre dans le viewport,
+   le JS lui ajoute .in et une animation one-shot le fait entrer en douceur.
+   Sans JS, sans scroll ou en capture pleine page : tout reste visible. */
+html.anim .rv.in{animation:rvIn .85s var(--ease-out-quint) both;animation-delay:calc(var(--i,0)*90ms)}
+html.anim .rv-pop.in{animation:rvPop .7s var(--ease-out-back) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes rvIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rvPop{from{opacity:0;transform:translateY(16px) scale(.965)}to{opacity:1;transform:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Filet doré qui se dessine (SVG pathLength) ---------- */
+.filet{display:block;width:min(240px,62%);height:14px;margin-top:10px;overflow:visible}
+.filet path{stroke:var(--gold);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.filet circle{fill:var(--gold)}
+html.anim .filet.in path{animation:filetDraw 1.7s var(--ease-out-quint) .15s both}
+@keyframes filetDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html.anim .filet.in circle{animation:filetDot .4s ease 1.55s both}
+@keyframes filetDot{from{opacity:0}to{opacity:1}}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.96);border-bottom:1px solid var(--line);transition:box-shadow .3s ease}
+header.site.scrolled{box-shadow:0 8px 26px rgba(41,32,25,.12)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.logo{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.05;text-decoration:none}
+.logo span{color:var(--terra)}
+.logo small{display:block;font-family:"Public Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{position:relative;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out-quint)}
+nav a:hover{color:var(--terra);background:#fff}
+nav a:hover::after{transform:scaleX(1)}
+nav a.cta{background:var(--terra);color:#fff;padding:10px 18px}
+nav a.cta::after{display:none}
+nav a.cta:hover{background:var(--terra-dark);color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1080px;margin:26px auto 0;padding:0 20px}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(41,32,25,.09)}
+.hero-media{position:relative;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/8.2;will-change:transform}
+.aurora{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.55;pointer-events:none}
+.au{position:absolute;border-radius:50%;filter:blur(28px)}
+.au.a1{width:340px;height:340px;left:-70px;top:-60px;background:radial-gradient(circle,rgba(255,179,138,.95),rgba(255,179,138,0) 70%);animation:drift1 16s ease-in-out infinite alternate,blobmorph 11s ease-in-out infinite}
+.au.a2{width:300px;height:300px;right:-50px;bottom:-70px;background:radial-gradient(circle,rgba(233,196,106,.95),rgba(233,196,106,0) 70%);animation:drift2 19s ease-in-out infinite alternate,blobmorph 13s ease-in-out infinite reverse}
+.au.a3{width:220px;height:220px;left:44%;top:16%;background:radial-gradient(circle,rgba(224,138,82,.9),rgba(224,138,82,0) 70%);animation:drift1 22s ease-in-out infinite alternate-reverse,blobmorph 9s ease-in-out infinite}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,26px) scale(1.14)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-40px,-22px) scale(.94)}}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(36,27,18,.88);color:#f5ead8;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;animation:badgeFloat 5.5s ease-in-out infinite}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero-body{padding:34px 36px 32px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 12px}
+.hero h1{font-size:clamp(32px,5.2vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.015em;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.wline{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em}
+.w{display:inline-block;animation:wup .8s var(--ease-out-quint) both;animation-delay:calc(var(--i,0)*45ms + .1s)}
+@keyframes wup{from{transform:translateY(112%)}to{transform:translateY(0)}}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:660px;margin:0}
+.typer{font-family:"Fraunces",Georgia,serif;font-size:19.5px;color:var(--ink);margin:16px 0 0;min-height:1.5em}
+.typer .tw{color:var(--terra);font-weight:700;font-style:italic}
+.caret{display:inline-block;width:2px;height:1em;background:var(--terra);margin-left:3px;vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terra);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;min-height:50px;border:2px solid var(--terra);font-size:16px;cursor:pointer;font-family:inherit;transition:background .2s ease,border-color .2s ease,transform .15s ease,box-shadow .2s ease;will-change:transform}
+.btn:hover{background:var(--terra-dark);border-color:var(--terra-dark)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--terra)}
+.btn.ghost:hover{background:var(--terra-soft)}
+.btn.olive{background:var(--olive);border-color:var(--olive)}
+.btn.olive:hover{background:var(--olive-dark);border-color:var(--olive-dark)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.hero-facts b{color:var(--ink)}
+
+/* ---------- Marquee festif ---------- */
+.ribbon{max-width:1080px;margin:26px auto 0;padding:0 20px}
+.ribbon-in{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ribbon-track{display:flex;width:max-content;animation:rib 30s linear infinite}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-group{display:flex;align-items:center;flex:0 0 auto}
+.ribbon-group span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--terra);white-space:nowrap;padding:0 14px}
+.ribbon-group i{font-style:normal;color:var(--gold);font-size:14px}
+@keyframes rib{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{max-width:1080px;margin:52px auto 0;padding:0 20px;scroll-margin-top:86px}
+.sec-head{max-width:640px}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px;letter-spacing:-.01em;line-height:1.15;font-weight:600}
+.sub{color:var(--mut);margin:0;font-size:16.5px}
+.events{margin-top:22px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;box-shadow:0 4px 18px rgba(41,32,25,.05)}
+.ev{position:relative;background:var(--card);padding:24px 22px;text-decoration:none;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d}
+.ev::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.20),transparent 65%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.ev:hover{background:var(--terra-soft)}
+.ev:hover::after,.ev.tilt-on::after{opacity:1}
+.ev .num{font-family:"Fraunces",Georgia,serif;font-size:14px;font-weight:700;color:var(--terra);letter-spacing:.1em;margin-bottom:10px;transition:transform .35s var(--ease-out-back)}
+.ev:hover .num{transform:translateY(-3px) scale(1.12)}
+.ev h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.ev h3::after{content:"";display:block;width:34px;height:2px;background:var(--gold);border-radius:2px;margin-top:7px;transform:scaleX(.45);transform-origin:left;transition:transform .35s var(--ease-out-quint)}
+.ev:hover h3::after{transform:scaleX(1)}
+.ev p{margin:0;color:var(--mut);font-size:15.5px}
+.ev .go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--terra);transition:transform .3s var(--ease-out-quint)}
+.ev:hover .go{transform:translateX(5px)}
+@media (max-width:820px){.events{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.events{grid-template-columns:1fr}}
+
+/* ---------- La salle ---------- */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:stretch;margin-top:22px}
+.split figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(41,32,25,.08);background:var(--card);display:flex;flex-direction:column}
+.split figure img{width:100%;height:100%;object-fit:cover;min-height:280px;flex:1;transition:transform 1.2s var(--ease-out-quint)}
+.split figure:hover img{transform:scale(1.045)}
+.split figcaption{padding:12px 18px;font-size:13.5px;color:var(--mut)}
+.specs{background:var(--card);border:1px solid #f0e6d4;border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(41,32,25,.05)}
+.specs h3{margin:0 0 14px;font-size:20px;font-weight:600}
+.spec{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);transition:transform .3s var(--ease-out-quint)}
+.spec:hover{transform:translateX(5px)}
+.spec:last-of-type{border-bottom:none}
+.spec .spec-n{font-family:"Fraunces",Georgia,serif;font-weight:700;color:var(--terra);font-size:15px;flex:0 0 30px;padding-top:2px}
+.spec b{display:block;font-size:15.5px}
+.spec span{color:var(--mut);font-size:14.5px}
+.fineprint{color:var(--mut);font-size:14px;margin-top:16px}
+
+/* ---------- Google / Maps ---------- */
+.panel{position:relative;background:var(--dark);color:#f3e9d7;border-radius:22px;padding:34px 32px;overflow:hidden}
+.panel::before,.accuse::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.10),transparent 65%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.panel:hover::before,.accuse:hover::before{opacity:1}
+.panel h2{color:#fff}
+.panel p{color:#ddd0ba;margin:0}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#4c3b28;border:1px solid #4c3b28;border-radius:14px;overflow:hidden;margin:22px 0 6px}
+.stat{background:var(--dark-2);padding:16px 20px}
+@media (max-width:640px){.meter{grid-template-columns:1fr}}
+.stat b{font-size:32px;display:block;color:#fff;line-height:1;font-family:"Fraunces",Georgia,serif}
+.stat span{color:#cbb894;font-size:14px;display:block;margin-top:6px}
+.map-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:24px;align-items:stretch}
+.map-frame{border-radius:16px;overflow:hidden;border:1px solid #4c3b28;background:#fff;min-height:320px}
+.map-frame iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.map-info{background:var(--dark-2);border:1px solid #4c3b28;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.map-info h3{margin:0;color:#fff;font-size:20px;font-weight:600}
+.map-info p{font-size:15px}
+.map-info .addr{font-size:17px;color:#fff;font-weight:700}
+.map-info .btn{margin-top:auto;align-self:flex-start}
+.panel .follow{margin-top:20px;font-size:15px}
+
+/* ---------- Eaglo Studio — bouton fondant 3D ---------- */
+.eaglo-card{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:30px 30px 38px 32px;padding:44px 28px 52px;text-align:center;box-shadow:0 14px 40px rgba(41,32,25,.09);overflow:hidden}
+.eaglo-card .sec-head{margin:0 auto}
+.eaglo-card .sub{max-width:520px;margin:0 auto}
+.goo-stage{position:relative;display:inline-block;margin-top:38px;padding:18px 26px 26px}
+.goo-blob{position:absolute;background:var(--terra);opacity:.16;filter:blur(2px);pointer-events:none;animation:blobmorph 7s ease-in-out infinite}
+.goo-blob.b1{width:74px;height:74px;left:-6px;top:2px;border-radius:58% 42% 55% 45%/52% 58% 42% 48%}
+.goo-blob.b2{width:56px;height:56px;right:0;bottom:16px;border-radius:45% 55% 48% 52%/58% 44% 56% 42%;animation-delay:-2.4s}
+.goo-blob.b3{width:40px;height:40px;left:38%;bottom:-4px;border-radius:52% 48% 60% 40%/45% 55% 45% 55%;animation-delay:-4.5s}
+@keyframes blobmorph{0%,100%{border-radius:58% 42% 55% 45%/52% 58% 42% 48%;transform:translateY(0) scale(1)}50%{border-radius:44% 56% 42% 58%/56% 44% 58% 42%;transform:translateY(5px) scale(1.07)}}
+.btn-fondant{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;font-weight:800;font-size:clamp(18px,2.6vw,21px);line-height:1.25;padding:21px 42px 25px;border-radius:999px;background:linear-gradient(180deg,#e08a52 0%,#c05f30 46%,var(--terra) 72%,#9c4523 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -8px 14px rgba(90,35,10,.35),inset 0 10px 18px rgba(255,214,178,.28),0 7px 0 #6e2f16,0 10px 0 rgba(110,47,22,.18),0 22px 38px rgba(143,63,31,.38);transition:transform .16s ease,box-shadow .16s ease;text-shadow:0 1px 2px rgba(90,35,10,.45);-webkit-tap-highlight-color:transparent}
+.btn-fondant::before{content:"";position:absolute;left:22px;right:22px;top:7px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.btn-fondant .drip{position:absolute;bottom:-9px;background:linear-gradient(180deg,#9c4523,#8a3c1e);border-radius:0 0 999px 999px;pointer-events:none;box-shadow:inset 0 -3px 5px rgba(90,35,10,.35)}
+.btn-fondant .drip.d1{left:24%;width:16px;height:15px}
+.btn-fondant .drip.d2{left:56%;width:11px;height:11px;bottom:-6px}
+.btn-fondant .drip.d3{right:16%;width:13px;height:13px;bottom:-7px}
+.btn-fondant .arr{font-family:"Fraunces",Georgia,serif;font-size:1.15em;line-height:1;transition:transform .16s ease}
+.btn-fondant:hover{transform:translateY(3px);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -8px 14px rgba(90,35,10,.35),inset 0 10px 18px rgba(255,214,178,.28),0 4px 0 #6e2f16,0 6px 0 rgba(110,47,22,.18),0 16px 28px rgba(143,63,31,.36)}
+.btn-fondant:hover .arr{transform:translateX(4px)}
+.btn-fondant:active{transform:translateY(7px);box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(90,35,10,.4),0 0 0 #6e2f16,0 2px 0 rgba(110,47,22,.18),0 10px 20px rgba(143,63,31,.32)}
+.btn-fondant:focus-visible{outline:3px solid var(--olive);outline-offset:4px}
+.eaglo-hint{margin:20px auto 0;color:var(--mut);font-size:14.5px;max-width:460px}
+@media (max-width:640px){.eaglo-card{padding:34px 18px 44px}.goo-stage{padding:14px 6px 22px}.btn-fondant{width:100%;padding-left:24px;padding-right:24px}}
+.note{background:#fff7e6;border:1px solid #f2c94c;border-radius:12px;padding:14px 18px;color:#6b4e00;font-size:15px}
+
+/* ---------- Le compteur qui accuse ---------- */
+.accuse{position:relative;background:var(--dark);color:#f3e9d7;border-radius:22px;padding:34px 32px;overflow:hidden}
+.accuse h2{color:#fff}
+.accuse .sub{color:#ddd0ba}
+.ex-label{display:inline-block;background:#b91c1c;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:8px;margin-top:20px;line-height:1.45}
+.calc{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;gap:12px;align-items:stretch;margin-top:20px}
+.calc .cell{background:var(--dark-2);border:1px solid #4c3b28;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.calc .cell b{font-family:"Fraunces",Georgia,serif;font-size:clamp(30px,4.4vw,42px);line-height:1;color:#fff;display:block;font-variant-numeric:tabular-nums}
+.calc .cell span{color:#cbb894;font-size:14.5px;display:block;margin-top:8px}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.calc .cell.loss{border:1px solid transparent;background:linear-gradient(#3d2113,#3d2113) padding-box,conic-gradient(from var(--ang),#b0512a,#c9a24b,#e08a52,#b0512a) border-box;animation:angspin 5s linear infinite}
+@keyframes angspin{to{--ang:360deg}}
+.calc .cell.loss b{color:#ffb38a}
+.calc .op{align-self:center;font-family:"Fraunces",Georgia,serif;font-size:30px;color:#cbb894}
+.accuse-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.accuse-card{background:var(--dark-2);border:1px solid #4c3b28;border-radius:14px;padding:22px}
+.accuse-card h3{margin:0 0 8px;color:#fff;font-size:19px;font-weight:600}
+.accuse-card p{margin:0;color:#ddd0ba;font-size:15.5px}
+.accuse-card p + p{margin-top:10px}
+.accuse-card .sheet{background:#fdfaf3;color:var(--ink);border-radius:6px;padding:14px 16px;margin-top:14px;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:14.5px;transition:transform .4s var(--ease-out-quint)}
+.accuse-card:hover .sheet{transform:rotate(-1.1deg) translateY(-3px)}
+.accuse-card .sheet b{display:block;font-size:15.5px;margin-bottom:6px}
+.accuse-card .sheet ul{margin:0;padding-left:18px;color:var(--mut)}
+.accuse-card .sheet li{margin:3px 0}
+.accuse .verdict{margin:22px 0 0;font-size:16.5px;color:#f3e9d7}
+.accuse .verdict b{color:#fff}
+@media (max-width:820px){
+  .accuse{padding:26px 20px}
+  .accuse-grid{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .calc .op{justify-self:center;padding:2px 0}
+}
+
+/* ---------- Flip clock — compte à rebours J+15 (exemple) ---------- */
+.fc-wrap{margin-top:26px;border-top:1px solid #4c3b28;padding-top:6px}
+.fc-wrap .ex-label{background:var(--gold);color:#241b12}
+.flipclock{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fc-unit{text-align:center}
+.fc-card{--h:84px;position:relative;width:72px;height:var(--h);border-radius:10px;background:#fdfaf3;color:var(--dark);font-family:"Fraunces",Georgia,serif;font-size:42px;font-weight:700;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.fc-half,.fc-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden}
+.fc-half span,.fc-flap span{position:absolute;left:0;width:100%;height:var(--h);line-height:var(--h);text-align:center}
+.fc-top{top:0;background:#fffdf8;border-radius:10px 10px 0 0;box-shadow:inset 0 -1px 0 #d8c9ae}
+.fc-top span,.fc-flap-top span{top:0}
+.fc-bot{bottom:0;background:#f1e7d0;border-radius:0 0 10px 10px}
+.fc-bot span,.fc-flap-bot span{top:calc(var(--h) / -2)}
+.fc-flap{z-index:2;backface-visibility:hidden}
+.fc-flap-top{top:0;background:#fffdf8;border-radius:10px 10px 0 0;box-shadow:inset 0 -1px 0 #d8c9ae;transform-origin:center bottom}
+.fc-flap-bot{bottom:0;background:#f1e7d0;border-radius:0 0 10px 10px;transform-origin:center top;transform:rotateX(90deg)}
+.fc-card.flipping .fc-flap-top{animation:flapTop .28s ease-in forwards}
+.fc-card.flipping .fc-flap-bot{animation:flapBot .3s ease-out .28s both}
+@keyframes flapTop{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes flapBot{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.fc-label{display:block;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#cbb894}
+.fc-note{margin:14px 0 0;color:#cbb894;font-size:14px;max-width:560px}
+@media (max-width:520px){.fc-card{--h:68px;width:58px;font-size:33px}.flipclock{gap:7px}}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px;align-items:start}
+form{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:14px;border:1px solid #f0e6d4;box-shadow:0 4px 18px rgba(41,32,25,.05)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input,select,textarea{padding:12px 13px;border:1px solid #d5c9b8;border-radius:10px;font-family:inherit;font-size:16px;width:100%;background:#fff;color:var(--ink);min-height:48px;transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease}
+textarea{min-height:auto;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--terra);outline-offset:1px;border-color:var(--terra);box-shadow:0 6px 18px rgba(176,81,42,.14)}
+form .btn{margin-top:2px;width:100%}
+.form-privacy{margin:2px 0 0;font-size:13.5px;color:var(--mut);line-height:1.55}
+.demo-msg{display:none;background:var(--terra-soft);border:1px solid #eec9b3;color:#7a3418;border-radius:10px;padding:12px 14px;font-size:15px}
+.demo-msg.err{background:#fdecec;border-color:#e3a1a1;color:#7c1d1d}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#b91c1c;box-shadow:0 0 0 3px rgba(185,28,28,.14)}
+.demo-msg.show{display:block;animation:msgpop .55s var(--ease-out-back) both}
+@keyframes msgpop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.side-card{background:var(--card);border:1px solid #f0e6d4;border-radius:16px;padding:24px;box-shadow:0 4px 18px rgba(41,32,25,.05)}
+.side-card h3{margin:0 0 10px;font-size:19px;font-weight:600}
+.side-card p{color:var(--mut);font-size:15.5px;margin:0 0 12px}
+.side-card .btn{width:100%}
+.steps{counter-reset:step;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--mut)}
+.steps li::before{counter-increment:step;content:counter(step);flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps b{color:var(--ink)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:60px;background:var(--dark);color:#cbb894}
+.footer-in{max-width:1080px;margin:0 auto;padding:36px 20px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+footer h3{color:#fff;font-size:18px;margin:0 0 10px;font-weight:600}
+footer p,footer li{font-size:14.5px;line-height:1.6}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:5px 0}
+footer a{color:#f0dfc0;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:left calc(100% - 1px);transition:background-size .35s var(--ease-out-quint)}
+footer a:hover{background-size:100% 1px}
+.footer-bottom{border-top:1px solid #4c3b28;padding:16px 20px;text-align:center;font-size:13.5px;max-width:1080px;margin:0 auto}
+
+@media (max-width:820px){
+  .split,.map-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-body{padding:26px 22px 24px}
+  .panel{padding:26px 20px}
+  .map-info .btn{align-self:stretch}
+}
+@media (max-width:640px){
+  .logo{font-size:23px}
+  nav a{padding:8px 7px;font-size:14px}
+  nav a.cta{padding:8px 14px}
+  .btn{width:100%}
+  .btnrow{gap:10px}
+  section{margin-top:40px}
+  .hero-media img{aspect-ratio:4/3}
+}
+
+/* ---------- Mouvement réduit : tout s'arrête, tout reste visible ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .goo-blob,.au,.hero-badge,.ribbon-track,.caret,.w,.calc .cell.loss,.demo-msg.show,.fc-card.flipping .fc-flap-top,.fc-card.flipping .fc-flap-bot{animation:none}
+  .btn-fondant,.btn-fondant .arr,.btn,.ev,.ev .num,.ev .go,.ev h3::after,.spec,.split figure img,.accuse-card .sheet,nav a::after,footer a,input,select,textarea,header.site{transition:none}
+  .w{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="pbar" aria-hidden="true"></div>
+<div class="demo">DÉMO — Nom fictif, aucune donnée réelle. Réalisé par Eaglo Studio.</div>
+
+<header class="site" id="site-header">
+  <div class="header-in">
+    <a class="logo" href="#top">Les Jardins <span>de Casa</span><small>Salle de fête — Casablanca</small></a>
+    <nav aria-label="Navigation principale">
+      <a href="#evenements">Événements</a>
+      <a href="#salle">La salle</a>
+      <a href="#lieu">Nous trouver</a>
+      <a href="#compteur">Le compteur</a>
+      <a href="#eaglo">Eaglo Studio</a>
+      <a class="cta" href="#contact">Vérifier une date</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="hero-card">
+    <div class="hero-media" id="hero-media">
+      <img id="hero-img" src="assets/images/hero-jardin.webp" alt="Illustration aquarelle du jardin de la salle : pavillon blanc à arcades, tables dressées et palmiers au coucher du soleil" />
+      <div class="aurora" aria-hidden="true"><span class="au a1"></span><span class="au a2"></span><span class="au a3"></span></div>
+      <canvas id="petals" aria-hidden="true"></canvas>
+      <span class="hero-badge">Illustration d'ambiance — la salle se découvre en visite</span>
+    </div>
+    <div class="hero-body">
+      <p class="kicker">Salle de fête · Casablanca</p>
+      <h1><span class="wline"><span class="w" style="--i:0">Votre</span></span> <span class="wline"><span class="w" style="--i:1">fête,</span></span> <em><span class="wline"><span class="w" style="--i:2">dans</span></span> <span class="wline"><span class="w" style="--i:3">un</span></span> <span class="wline"><span class="w" style="--i:4">jardin</span></span> <span class="wline"><span class="w" style="--i:5">au</span></span> <span class="wline"><span class="w" style="--i:6">cœur</span></span> <span class="wline"><span class="w" style="--i:7">de</span></span> <span class="wline"><span class="w" style="--i:8">Casablanca.</span></span></em></h1>
+      <svg class="filet" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><circle cx="5" cy="9" r="2.6"/><path pathLength="1" d="M10 9 C 70 3, 150 15, 234 6"/></svg>
+      <p class="lead">Mariages, fiançailles, baptêmes, soirées d'entreprise : une grande salle lumineuse, un jardin, et une équipe à vos côtés jusqu'au jour J.</p>
+      <p class="typer">Votre événement : <span class="tw" id="tw">Mariages</span><span class="caret" aria-hidden="true"></span></p>
+      <div class="btnrow">
+        <a class="btn magnetic" id="hero-cta" href="#contact">Vérifier une date</a>
+        <a class="btn ghost" href="#lieu">Voir sur Google Maps</a>
+      </div>
+      <div class="hero-facts">
+        <span><b>Zone :</b> Casablanca</span>
+        <span><b>Visites :</b> sur rendez-vous, 7j/7</span>
+        <span><b>Traiteur :</b> libre ou partenaires recommandés</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ribbon" aria-label="Événements accueillis : mariages, fiançailles et henné, baptêmes, anniversaires, soirées d'entreprise, remises de diplômes, traiteur libre">
+  <div class="ribbon-in">
+    <div class="ribbon-track">
+      <div class="ribbon-group"><span>Mariages</span><i>✦</i><span>Fiançailles &amp; henné</span><i>✦</i><span>Baptêmes</span><i>✦</i><span>Anniversaires</span><i>✦</i><span>Soirées d'entreprise</span><i>✦</i><span>Remises de diplômes</span><i>✦</i><span>Traiteur libre</span><i>✦</i></div>
+      <div class="ribbon-group" aria-hidden="true"><span>Mariages</span><i>✦</i><span>Fiançailles &amp; henné</span><i>✦</i><span>Baptêmes</span><i>✦</i><span>Anniversaires</span><i>✦</i><span>Soirées d'entreprise</span><i>✦</i><span>Remises de diplômes</span><i>✦</i><span>Traiteur libre</span><i>✦</i></div>
+    </div>
+  </div>
+</div>
+
+<section id="evenements">
+  <div class="sec-head rv">
+    <h2>Nos événements</h2>
+    <svg class="filet" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><circle cx="5" cy="9" r="2.6"/><path pathLength="1" d="M10 9 C 70 3, 150 15, 234 6"/></svg>
+    <p class="sub">Six formats, en journée comme en soirée — cliquez sur une carte pour vérifier votre date.</p>
+  </div>
+  <div class="events">
+    <a class="ev rv-pop" style="--i:0" href="#contact" data-type="Mariage">
+      <span class="num">01</span>
+      <h3>Mariages</h3>
+      <p>Cérémonie et soirée au même endroit, avec la place pour la troupe, le traiteur et vos invités.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+    <a class="ev rv-pop" style="--i:1" href="#contact" data-type="Fiançailles / henné">
+      <span class="num">02</span>
+      <h3>Fiançailles &amp; henné</h3>
+      <p>Salle modulable pour réceptions en famille, en journée ou en soirée.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+    <a class="ev rv-pop" style="--i:2" href="#contact" data-type="Baptême / anniversaire">
+      <span class="num">03</span>
+      <h3>Baptêmes &amp; anniversaires</h3>
+      <p>Formule simple en famille, et le jardin pour les enfants.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+    <a class="ev rv-pop" style="--i:3" href="#contact" data-type="Soirée d'entreprise">
+      <span class="num">04</span>
+      <h3>Soirées d'entreprise</h3>
+      <p>Lancements, galas et dîners, sono et écran sur place.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+    <a class="ev rv-pop" style="--i:4" href="#contact" data-type="Remise de diplômes">
+      <span class="num">05</span>
+      <h3>Remises de diplômes</h3>
+      <p>Célébrez la réussite avec vos proches, photos dans le jardin comprises.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+    <a class="ev rv-pop" style="--i:5" href="#contact" data-type="Autre">
+      <span class="num">06</span>
+      <h3>Traiteur libre</h3>
+      <p>Votre traiteur, ou nos partenaires habitués à la salle.</p>
+      <span class="go">Vérifier une date →</span>
+    </a>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="sec-head rv">
+    <h2>La salle &amp; le jardin</h2>
+    <svg class="filet" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><circle cx="5" cy="9" r="2.6"/><path pathLength="1" d="M10 9 C 70 3, 150 15, 234 6"/></svg>
+    <p class="sub">Dedans comme dehors, la fête s'organise à votre façon.</p>
+  </div>
+  <div class="split">
+    <figure class="rv">
+      <img src="assets/images/salle-interieur.webp" alt="Illustration aquarelle de l'intérieur de la salle : arcades, lanternes marocaines et longues tables dressées" loading="lazy" />
+      <figcaption>Illustration d'ambiance — aucune photo réelle sur cette démo.</figcaption>
+    </figure>
+    <div class="specs rv" style="--i:1">
+      <h3>Ce que le lieu comprend</h3>
+      <div class="spec">
+        <span class="spec-n">01</span>
+        <div><b>Capacité modulable</b><span>Salle + jardin, agencés selon vos invités. Capacité exacte et plans confirmés à la visite.</span></div>
+      </div>
+      <div class="spec">
+        <span class="spec-n">02</span>
+        <div><b>Équipements sur place</b><span>Climatisation, sono, éclairage d'ambiance, écran, cuisine traiteur, parking proche.</span></div>
+      </div>
+      <div class="spec">
+        <span class="spec-n">03</span>
+        <div><b>Journée ou soirée</b><span>En journée, en soirée, ou les deux : l'horaire suit votre programme.</span></div>
+      </div>
+      <div class="spec">
+        <span class="spec-n">04</span>
+        <div><b>Visite avant de réserver</b><span>Salle et jardin se visitent avant toute réservation, sans engagement.</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="fineprint rv">Transparence : démonstration — aucun avis affiché, aucun n'a été fourni. Sur la version réelle, seuls de vrais avis Google vérifiés apparaîtraient.</p>
+</section>
+
+<section id="lieu">
+  <div class="panel rv">
+    <h2>Nous trouver — et être trouvé sur Google</h2>
+    <p>La salle est à Casablanca. Sur la version réelle, la fiche Google affiche adresse, horaires et bouton d'appel — et compte chaque demande : c'est ce compteur qui prouve que le site amène des clients.</p>
+    <div class="meter">
+      <div class="stat"><b>7 j/7</b><span>Jours de visite par semaine, sur rendez-vous</span></div>
+      <div class="stat"><b>15 jours</b><span>Avant le rendez-vous de suivi J+15</span></div>
+      <div class="stat"><b>6</b><span>Types d'événements accueillis (cartes ci-dessus)</span></div>
+    </div>
+    <p style="margin-top:12px">Les compteurs de la fiche — appels, demandes d'itinéraire, vues — démarrent à son activation : avant, ils n'existent tout simplement pas.</p>
+    <div class="map-grid">
+      <div class="map-frame">
+        <iframe title="Carte Google Maps — Casablanca, Maroc" src="https://www.google.com/maps?q=Casablanca,+Maroc&amp;z=12&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-info">
+        <h3>Adresse</h3>
+        <p class="addr">Casablanca, Maroc</p>
+        <p>Adresse exacte affichée dès que la fiche Google est créée et vérifiée — aucune adresse inventée sur cette démo.</p>
+        <p>Visites sur rendez-vous, 7 j/7 (horaires à confirmer à la prise de rendez-vous).</p>
+        <a class="btn olive" href="https://www.google.com/maps/dir/?api=1&amp;destination=Casablanca,+Maroc" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+      </div>
+    </div>
+    <p class="follow">À J+15, on regarde ces compteurs ensemble : ils montrent si le site et la fiche amènent de vraies demandes.</p>
+  </div>
+</section>
+
+<section id="compteur">
+  <div class="accuse rv">
+    <div class="sec-head">
+      <h2>Le compteur qui accuse</h2>
+      <p class="sub">La fiche Google est gratuite, mais elle compte : appels, itinéraires, vues — et les demandes qui partent ailleurs faute de site. Au bout de 15 jours, les chiffres parlent.</p>
+    </div>
+    <span class="ex-label rv-pop">Exemple — chiffres illustratifs, pas les chiffres réels de la salle</span>
+    <div class="calc" aria-label="Exemple chiffré : 8 demandes manquées en 15 jours, multipliées par 15 000 dirhams la soirée, égale 120 000 dirhams perdus">
+      <div class="cell rv-pop" style="--i:0"><b data-count="8">8</b><span>demandes manquées en 15 jours, faute de page pour réserver</span></div>
+      <div class="op" aria-hidden="true">×</div>
+      <div class="cell rv-pop" style="--i:1"><b data-count="15000" data-suffix=" DH">15 000 DH</b><span>par soirée — prix moyen d'une location de ce type à Casablanca</span></div>
+      <div class="op" aria-hidden="true">=</div>
+      <div class="cell loss rv-pop" style="--i:2"><b data-count="120000" data-suffix=" DH">120 000 DH</b><span>perdus en 15 jours — partis chez un concurrent.</span></div>
+    </div>
+    <div class="meter" style="margin-top:16px" aria-label="Exemple — calculs dérivés des chiffres ci-dessus">
+      <div class="stat"><b>≈ 8 000 DH</b><span>par jour — 120 000 DH ÷ 15 jours</span></div>
+      <div class="stat"><b>≈ 240 000 DH</b><span>par mois de 30 jours — 8 000 DH × 30</span></div>
+      <div class="stat"><b>≈ 2 jours</b><span>entre chaque demande perdue — 15 jours ÷ 8</span></div>
+    </div>
+    <p style="margin:10px 0 0;color:#cbb894;font-size:13.5px">EXEMPLE — chiffres illustratifs : ces trois montants sont calculés à partir des chiffres de l'exemple ci-dessus, pas mesurés.</p>
+    <div class="fc-wrap">
+      <span class="ex-label rv-pop">Exemple — le rendez-vous J+15, c'est dans :</span>
+      <div class="flipclock" id="flipclock" role="timer" aria-label="Exemple de compte à rebours : 15 jours avant le rendez-vous de suivi">
+        <div class="fc-unit">
+          <div class="fc-card" aria-hidden="true" data-v="15">
+            <div class="fc-half fc-top"><span>15</span></div>
+            <div class="fc-half fc-bot"><span>15</span></div>
+            <div class="fc-flap fc-flap-top"><span>15</span></div>
+            <div class="fc-flap fc-flap-bot"><span>15</span></div>
+          </div>
+          <span class="sr-only" data-fc-val>15</span>
+          <span class="fc-label">Jours</span>
+        </div>
+        <div class="fc-unit">
+          <div class="fc-card" aria-hidden="true" data-v="00">
+            <div class="fc-half fc-top"><span>00</span></div>
+            <div class="fc-half fc-bot"><span>00</span></div>
+            <div class="fc-flap fc-flap-top"><span>00</span></div>
+            <div class="fc-flap fc-flap-bot"><span>00</span></div>
+          </div>
+          <span class="sr-only" data-fc-val>00</span>
+          <span class="fc-label">Heures</span>
+        </div>
+        <div class="fc-unit">
+          <div class="fc-card" aria-hidden="true" data-v="00">
+            <div class="fc-half fc-top"><span>00</span></div>
+            <div class="fc-half fc-bot"><span>00</span></div>
+            <div class="fc-flap fc-flap-top"><span>00</span></div>
+            <div class="fc-flap fc-flap-bot"><span>00</span></div>
+          </div>
+          <span class="sr-only" data-fc-val>00</span>
+          <span class="fc-label">Minutes</span>
+        </div>
+        <div class="fc-unit">
+          <div class="fc-card" aria-hidden="true" data-v="00">
+            <div class="fc-half fc-top"><span>00</span></div>
+            <div class="fc-half fc-bot"><span>00</span></div>
+            <div class="fc-flap fc-flap-top"><span>00</span></div>
+            <div class="fc-flap fc-flap-bot"><span>00</span></div>
+          </div>
+          <span class="sr-only" data-fc-val>00</span>
+          <span class="fc-label">Secondes</span>
+        </div>
+      </div>
+      <p class="fc-note">Exemple d'affichage : le compte à rebours démarre à l'ouverture de la page. À J+15, on revient avec la feuille A4 des chiffres de la fiche.</p>
+    </div>
+    <div class="accuse-grid">
+      <div class="accuse-card rv" style="--i:0">
+        <h3>Pendant ce temps, le concurrent passe devant</h3>
+        <p>Toujours dans cet exemple : la salle du même quartier, mieux notée sur Google, apparaît en premier pour « salle de fête Casablanca ». Google récompense la fiche la mieux travaillée, pas la plus belle salle.</p>
+        <p>Chaque recherche perdue, c'est une soirée gagnée par le concurrent — dont la fiche, gratuite elle aussi, est simplement travaillée.</p>
+      </div>
+      <div class="accuse-card rv" style="--i:1">
+        <h3>Le rendez-vous J+15 : une feuille A4, rien d'autre</h3>
+        <p>Pas de discours commercial : au bout de 15 jours, une seule feuille A4, avec les chiffres comptés par la fiche Google de la salle.</p>
+        <div class="sheet">
+          <b>Feuille A4 — rendez-vous J+15 (modèle)</b>
+          <ul>
+            <li>Appels reçus via la fiche</li>
+            <li>Demandes d'itinéraire</li>
+            <li>Vues de la fiche</li>
+            <li>Demandes sans suite → 8 × 15 000 DH = 120 000 DH (exemple)</li>
+            <li>Position sur Google face aux concurrents du quartier</li>
+          </ul>
+        </div>
+        <p style="margin-top:14px">Des chiffres comptés par Google, pas une promesse de vendeur : la salle décide, chiffres en main.</p>
+      </div>
+    </div>
+    <p class="verdict"><b>Rappel honnête :</b> ces montants sont un exemple illustratif. Les vrais chiffres n'existent qu'une fois la fiche activée — gratuite, et elle accuse toute seule.</p>
+  </div>
+</section>
+
+<section id="eaglo">
+  <div class="eaglo-card rv">
+    <div class="sec-head">
+      <h2>Vous voulez un site comme celui-ci ?</h2>
+      <p class="sub">Démo réalisée par Eaglo Studio, à Casablanca. Formules et demande de devis : sur le site du studio.</p>
+    </div>
+    <div class="goo-stage">
+      <span class="goo-blob b1" aria-hidden="true"></span>
+      <span class="goo-blob b2" aria-hidden="true"></span>
+      <span class="goo-blob b3" aria-hidden="true"></span>
+      <a class="btn-fondant" id="fondant-btn" href="https://eaglo-studio.netlify.app">
+        <span>Découvrir Eaglo Studio</span>
+        <span class="arr" aria-hidden="true">→</span>
+        <span class="drip d1" aria-hidden="true"></span>
+        <span class="drip d2" aria-hidden="true"></span>
+        <span class="drip d3" aria-hidden="true"></span>
+      </a>
+    </div>
+    <p class="eaglo-hint">Le clic vous emmène sur le site du studio : services, autres démos, devis.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-head rv">
+    <h2>Vérifier une date</h2>
+    <svg class="filet" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><circle cx="5" cy="9" r="2.6"/><path pathLength="1" d="M10 9 C 70 3, 150 15, 234 6"/></svg>
+    <p class="sub">Date et type d'événement : on confirme la disponibilité.</p>
+  </div>
+  <ol class="steps">
+    <li class="rv" style="--i:0"><span><b>Vous envoyez votre demande</b> avec la date souhaitée.</span></li>
+    <li class="rv" style="--i:1"><span><b>On vérifie le calendrier</b> pour cette date.</span></li>
+    <li class="rv" style="--i:2"><span><b>On vous propose une visite</b> avant toute réservation.</span></li>
+  </ol>
+  <div class="contact-grid">
+    <div class="rv">
+      <div class="note"><strong>Démonstration : rien n'est envoyé.</strong> Dans la version finale, le formulaire est relié au téléphone ou au WhatsApp de la salle.</div>
+      <form id="demo-form" style="margin-top:14px" novalidate>
+        <div>
+          <label for="nom">Votre nom complet</label>
+          <input id="nom" name="nom" type="text" placeholder="Votre nom complet" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="tel">Votre téléphone</label>
+          <input id="tel" name="tel" type="tel" placeholder="Votre téléphone" autocomplete="tel" required />
+        </div>
+        <div>
+          <label for="type">Type d'événement</label>
+          <select id="type" name="type" required>
+            <option value="">Type d'événement</option>
+            <option>Mariage</option>
+            <option>Fiançailles / henné</option>
+            <option>Baptême / anniversaire</option>
+            <option>Soirée d'entreprise</option>
+            <option>Remise de diplômes</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date souhaitée</label>
+          <input id="date" name="date" type="text" placeholder="Date souhaitée (ex. juin 2027)" required />
+        </div>
+        <div>
+          <label for="message">Vos questions</label>
+          <textarea id="message" name="message" rows="3" placeholder="Nombre d'invités, vos questions (facultatif)"></textarea>
+        </div>
+        <div class="demo-msg err" id="form-err" role="alert"></div>
+        <div class="demo-msg" id="demo-msg" role="status">Démonstration : votre demande n'a pas été envoyée. Aucune donnée n'est transmise ni enregistrée.</div>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <p class="form-privacy">Aucun cookie, aucun traqueur ; polices hébergées sur ce site même, sans appel à Google Fonts.</p>
+      </form>
+    </div>
+    <aside class="side-card rv" style="--i:1">
+      <h3>La salle en résumé</h3>
+      <p><b style="color:var(--ink)">Zone :</b> Casablanca — adresse exacte via la fiche Google activée.</p>
+      <p><b style="color:var(--ink)">Visites :</b> sur rendez-vous, 7 j/7 (à confirmer).</p>
+      <p><b style="color:var(--ink)">Événements :</b> mariages, fiançailles, baptêmes, anniversaires, soirées d'entreprise, remises de diplômes.</p>
+      <a class="btn ghost" href="#lieu">Ouvrir la carte</a>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div>
+      <h3>Les Jardins de Casa</h3>
+      <p>Salle de fête à Casablanca — mariages, fiançailles, baptêmes, soirées d'entreprise.</p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#evenements">Événements</a></li>
+        <li><a href="#salle">La salle &amp; le jardin</a></li>
+        <li><a href="#lieu">Nous trouver</a></li>
+        <li><a href="#compteur">Le compteur qui accuse</a></li>
+        <li><a href="#eaglo">Eaglo Studio</a></li>
+        <li><a href="#contact">Vérifier une date</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Transparence</h3>
+      <p>Site de DÉMONSTRATION (Eaglo Studio) — nom fictif, aucune photo réelle, aucun avis affiché. Illustrations : aquarelles d'ambiance.</p>
+      <p><a href="https://eaglo-studio.netlify.app">← Retour au site Eaglo Studio</a></p>
+    </div>
+    <div>
+      <h3>Mentions légales &amp; confidentialité</h3>
+      <p>Éditeur de cette démonstration : Eaglo Studio — Amine Fjer, freelance, Casablanca (Maroc). Contact : <a href="mailto:aminefjerhaaland9@gmail.com">aminefjerhaaland9@gmail.com</a>. Hébergement : plateforme Muse (Meta).</p>
+      <p>Données personnelles : formulaire de démonstration — rien n'est envoyé, enregistré ni conservé. Aucun cookie, aucun traqueur, polices hébergées localement (aucune adresse IP transmise à Google Fonts). Services tiers : carte et liens Google Maps, liens vers le site Eaglo Studio.</p>
+      <p>Conformément à la loi marocaine n° 09-08 et au RGPD, pour toute question sur vos données : <a href="mailto:aminefjerhaaland9@gmail.com">aminefjerhaaland9@gmail.com</a>.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">Les Jardins de Casa — DÉMO · Conçu par Eaglo Studio, Casablanca.</div>
+</footer>
+
+<script>
+(function(){
+  var motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ===== Confettis canvas (moteur maison, esprit canvas-confetti) ===== */
+  var confetti = (function(){
+    if (!motionOK) return { burst:function(){}, fromEl:function(){} };
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden','true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:200';
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, parts = [], running = false;
+    var COLORS = ['#b0512a','#e08a52','#c9a24b','#f3e3c2','#7a8a5f'];
+    function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    size(); window.addEventListener('resize', size);
+    function burst(x, y, count, angle, spread, power){
+      for (var i = 0; i < count; i++) {
+        var a = angle + (Math.random() - 0.5) * spread;
+        var p = power * (0.55 + Math.random() * 0.75);
+        parts.push({
+          x:x, y:y,
+          vx:Math.cos(a) * p, vy:Math.sin(a) * p - 2,
+          s:5 + Math.random() * 6,
+          c:COLORS[(Math.random() * COLORS.length) | 0],
+          r:Math.random() * Math.PI, vr:(Math.random() - 0.5) * 0.3,
+          circle:Math.random() < 0.3,
+          life:1, decay:0.004 + Math.random() * 0.004
+        });
+      }
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }
+    function tick(){
+      ctx.clearRect(0, 0, W, H);
+      var alive = [];
+      for (var i = 0; i < parts.length; i++) {
+        var q = parts[i];
+        q.vy += 0.16; q.vx *= 0.99; q.vy *= 0.99;
+        q.x += q.vx + Math.sin(q.y * 0.02) * 0.6;
+        q.y += q.vy; q.r += q.vr; q.life -= q.decay;
+        if (q.life > 0 && q.y < H + 30) {
+          alive.push(q);
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, q.life * 1.6);
+          ctx.translate(q.x, q.y); ctx.rotate(q.r);
+          ctx.fillStyle = q.c;
+          if (q.circle) { ctx.beginPath(); ctx.arc(0, 0, q.s / 2, 0, 6.2832); ctx.fill(); }
+          else { ctx.fillRect(-q.s / 2, -q.s / 4, q.s, q.s / 2); }
+          ctx.restore();
+        }
+      }
+      parts = alive;
+      if (parts.length) { requestAnimationFrame(tick); }
+      else { running = false; ctx.clearRect(0, 0, W, H); }
+    }
+    return {
+      burst: burst,
+      fromEl: function(el, count){
+        var r = el.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, count || 50, -Math.PI / 2, Math.PI * 1.4, 9);
+      }
+    };
+  })();
+
+  /* ===== Activation du mode animé (fail-open) ===== */
+  if (motionOK) document.documentElement.classList.add('anim');
+
+  /* ===== Barre de progression + ombre du header + parallaxe hero ===== */
+  var pbar = document.getElementById('pbar');
+  var header = document.getElementById('site-header');
+  var heroImg = document.getElementById('hero-img');
+  var ticking = false;
+  function onScroll(){
+    var st = window.scrollY || window.pageYOffset;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (pbar) pbar.style.width = (max > 0 ? (st / max) * 100 : 0) + '%';
+    if (header) header.classList.toggle('scrolled', st > 10);
+    if (motionOK && heroImg && st < window.innerHeight * 1.2) {
+      heroImg.style.transform = 'translateY(' + (st * 0.06) + 'px) scale(1.12)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive:true });
+  onScroll();
+
+  /* ===== Reveal au scroll + filets dorés ===== */
+  var revealEls = document.querySelectorAll('.rv, .rv-pop, .filet');
+  if (motionOK && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          var el = entries[i].target;
+          el.classList.add('in');
+          setTimeout((function(node){ return function(){ node.classList.add('settled'); }; })(el), 1400);
+          io.unobserve(el);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    for (var j = 0; j < revealEls.length; j++) io.observe(revealEls[j]);
+  } else {
+    for (var k = 0; k < revealEls.length; k++) revealEls[k].classList.add('in');
+  }
+
+  /* ===== Compteurs animés (valeur finale déjà dans le HTML) ===== */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1700, t0 = null;
+    function fmt(n){ return Math.round(n).toLocaleString('fr-FR') + suffix; }
+    function step(ts){
+      if (!t0) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(2, -10 * t);
+      el.textContent = fmt(target * (t === 1 ? 1 : e));
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if (motionOK && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { animateCount(entries[i].target); cio.unobserve(entries[i].target); }
+      }
+    }, { threshold: 0.4 });
+    for (var c = 0; c < counters.length; c++) cio.observe(counters[c]);
+  }
+
+  /* ===== Machine à écrire du hero (recette vanilla) ===== */
+  var tw = document.getElementById('tw');
+  if (tw && motionOK) {
+    (function(){
+      var words = ['Mariages','Fiançailles & henné','Baptêmes','Anniversaires',"Soirées d'entreprise",'Remises de diplômes'];
+      var wi = 0, ci = words[0].length, mode = 'pause';
+      function tick(){
+        var word = words[wi], delay = 70;
+        if (mode === 'pause') { mode = 'del'; delay = 1600; }
+        else if (mode === 'del') {
+          ci--; delay = 32;
+          if (ci <= 0) { ci = 0; wi = (wi + 1) % words.length; mode = 'type'; }
+        } else {
+          ci++; delay = 68;
+          if (ci >= words[wi].length) { ci = words[wi].length; mode = 'pause'; }
+        }
+        tw.textContent = words[wi].slice(0, ci);
+        setTimeout(tick, delay);
+      }
+      setTimeout(tick, 1800);
+    })();
+  }
+
+  /* ===== Pétales flottants dans le hero (canvas 2D) ===== */
+  var pc = document.getElementById('petals');
+  if (pc && motionOK) {
+    var pctx = pc.getContext('2d');
+    var petals = [], pVisible = true, pRunning = false;
+    var PCOLORS = ['rgba(176,81,42,.50)','rgba(201,162,75,.50)','rgba(224,138,82,.45)','rgba(214,144,120,.50)'];
+    function psize(){
+      pc.width = pc.clientWidth; pc.height = pc.clientHeight;
+      petals = [];
+      for (var i = 0; i < 16; i++) {
+        petals.push({
+          x: Math.random() * pc.width, y: Math.random() * pc.height,
+          r: 3.5 + Math.random() * 5, a: Math.random() * Math.PI,
+          va: (Math.random() - 0.5) * 0.012, vy: 0.25 + Math.random() * 0.5,
+          ph: Math.random() * 6.2832, c: PCOLORS[(Math.random() * PCOLORS.length) | 0]
+        });
+      }
+    }
+    function pTick(){
+      if (!pVisible) { pRunning = false; return; }
+      pctx.clearRect(0, 0, pc.width, pc.height);
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.ph += 0.008;
+        p.x += Math.sin(p.ph) * 0.5;
+        p.y += p.vy; p.a += p.va;
+        if (p.y > pc.height + 12) { p.y = -12; p.x = Math.random() * pc.width; }
+        pctx.save();
+        pctx.translate(p.x, p.y); pctx.rotate(p.a);
+        pctx.fillStyle = p.c;
+        pctx.beginPath(); pctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.2832); pctx.fill();
+        pctx.restore();
+      }
+      requestAnimationFrame(pTick);
+    }
+    psize();
+    window.addEventListener('resize', psize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        pVisible = entries[0].isIntersecting;
+        if (pVisible && !pRunning) { pRunning = true; requestAnimationFrame(pTick); }
+      }).observe(pc);
+    } else { pRunning = true; requestAnimationFrame(pTick); }
+  }
+
+  /* ===== Tilt 3D + halo sur les cartes événements ===== */
+  var evCards = document.querySelectorAll('.ev');
+  for (var t = 0; t < evCards.length; t++) {
+    (function(card){
+      function setGlow(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        return r;
+      }
+      card.addEventListener('pointermove', function(e){
+        var r = setGlow(e);
+        if (!motionOK) return;
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen' && e.buttons === 0) return;
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -11;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 11;
+        card.classList.add('tilt-on');
+        card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        card.style.zIndex = '2';
+      });
+      function reset(){
+        card.classList.remove('tilt-on');
+        card.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1)';
+        card.style.transform = '';
+        setTimeout(function(){ card.style.transition = ''; card.style.zIndex = ''; }, 520);
+      }
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointercancel', reset);
+      card.addEventListener('pointerup', function(){ if (window.matchMedia('(pointer: coarse)').matches) setTimeout(reset, 350); });
+    })(evCards[t]);
+  }
+
+  /* ===== Halo doré qui suit le pointeur sur les panneaux sombres ===== */
+  var panels = document.querySelectorAll('.panel, .accuse');
+  for (var p = 0; p < panels.length; p++) {
+    (function(panel){
+      panel.addEventListener('pointermove', function(e){
+        var r = panel.getBoundingClientRect();
+        panel.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        panel.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    })(panels[p]);
+  }
+
+  /* ===== Bouton magnétique (hero) ===== */
+  var mag = document.querySelector('.magnetic');
+  if (mag && motionOK && finePointer) {
+    mag.addEventListener('pointermove', function(e){
+      var r = mag.getBoundingClientRect();
+      var dx = (e.clientX - r.left - r.width / 2) * 0.16;
+      var dy = (e.clientY - r.top - r.height / 2) * 0.28;
+      mag.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    });
+    mag.addEventListener('pointerleave', function(){ mag.style.transform = ''; });
+  }
+
+  /* ===== Flip clock J+15 (exemple, démarre à l'ouverture) ===== */
+  var fc = document.getElementById('flipclock');
+  if (fc) {
+    var cards = fc.querySelectorAll('.fc-card');
+    var target = Date.now() + 15 * 24 * 3600 * 1000;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function setCard(card, val){
+      if (card.getAttribute('data-v') === val) return;
+      var old = card.getAttribute('data-v');
+      card.setAttribute('data-v', val);
+      var sr = card.parentNode.querySelector('[data-fc-val]');
+      if (sr) sr.textContent = val;
+      card.querySelector('.fc-flap-top span').textContent = old;
+      card.querySelector('.fc-flap-bot span').textContent = val;
+      card.querySelector('.fc-top span').textContent = val;
+      if (!motionOK) { card.querySelector('.fc-bot span').textContent = val; return; }
+      card.classList.remove('flipping');
+      void card.offsetWidth;
+      card.classList.add('flipping');
+      clearTimeout(card._ft);
+      card._ft = setTimeout(function(){
+        card.querySelector('.fc-bot span').textContent = val;
+        card.classList.remove('flipping');
+      }, 620);
+    }
+    function fcTick(){
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff % 86400000 / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var s = Math.floor(diff % 60000 / 1000);
+      setCard(cards[0], pad(d)); setCard(cards[1], pad(h));
+      setCard(cards[2], pad(m)); setCard(cards[3], pad(s));
+    }
+    fcTick();
+    setInterval(fcTick, 250);
+  }
+
+  /* ===== Salve de bienvenue ===== */
+  if (motionOK) {
+    setTimeout(function(){
+      confetti.burst(8, window.innerHeight * 0.72, 38, -Math.PI / 3.2, 0.7, 11);
+      confetti.burst(window.innerWidth - 8, window.innerHeight * 0.72, 38, -Math.PI + Math.PI / 3.2, 0.7, 11);
+    }, 650);
+  }
+
+  /* ===== Connexions existantes : cartes → formulaire, envoi démo ===== */
+  var form = document.getElementById('demo-form');
+  var msg = document.getElementById('demo-msg');
+  var typeSel = document.getElementById('type');
+  var evLinks = document.querySelectorAll('.ev[data-type]');
+  for (var i = 0; i < evLinks.length; i++) {
+    evLinks[i].addEventListener('click', function(e){
+      typeSel.value = this.getAttribute('data-type');
+      confetti.burst(e.clientX, e.clientY, 26, -Math.PI / 2, 1.6, 7);
+    });
+  }
+  var heroCta = document.getElementById('hero-cta');
+  if (heroCta) heroCta.addEventListener('click', function(){ confetti.fromEl(heroCta, 55); });
+  var fondant = document.getElementById('fondant-btn');
+  if (fondant) fondant.addEventListener('click', function(){ confetti.fromEl(fondant, 40); });
+  var errBox = document.getElementById('form-err');
+  var requiredFields = [
+    { el: document.getElementById('nom'), label: 'votre nom' },
+    { el: document.getElementById('tel'), label: 'votre téléphone' },
+    { el: typeSel, label: "le type d'événement" },
+    { el: document.getElementById('date'), label: 'la date souhaitée' }
+  ];
+  for (var f = 0; f < requiredFields.length; f++) {
+    (function(field){
+      var clear = function(){ field.el.removeAttribute('aria-invalid'); };
+      field.el.addEventListener('input', clear);
+      field.el.addEventListener('change', clear);
+    })(requiredFields[f]);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var missing = [];
+    var firstBad = null;
+    for (var i2 = 0; i2 < requiredFields.length; i2++) {
+      var field = requiredFields[i2];
+      var empty = !field.el.value || !field.el.value.trim();
+      field.el.setAttribute('aria-invalid', empty ? 'true' : 'false');
+      if (empty) { missing.push(field.label); if (!firstBad) firstBad = field.el; }
+    }
+    if (missing.length) {
+      msg.classList.remove('show');
+      errBox.textContent = 'Il manque : ' + missing.join(', ') + '. Complétez ces champs pour continuer — démonstration : rien ne sera envoyé.';
+      errBox.classList.add('show');
+      errBox.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block:'nearest' });
+      if (firstBad) firstBad.focus({ preventScroll:true });
+      return;
+    }
+    errBox.classList.remove('show');
+    msg.classList.add('show');
+    msg.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block:'nearest' });
+    confetti.fromEl(form.querySelector('button[type="submit"]'), 60);
+  });
+})();
+</script>
+</body>
+</html>
